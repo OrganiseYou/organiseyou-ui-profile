@@ -1,0 +1,40 @@
+{
+    "id": "profile-update-invalid",
+    "description": "An empty name and a language that is not one of the seven: 422 with the messages per field, and nothing is saved.",
+    "synthetic": false,
+    "request": {
+        "method": "PATCH",
+        "path": "/rest/me",
+        "query": {},
+        "headers": {
+            "Authorization": "Bearer oyo_exchange_a30",
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "name": "",
+            "locale": "sv"
+        }
+    },
+    "response": {
+        "status": 422,
+        "headers": {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store, private",
+            "RateLimit-Limit": "600",
+            "RateLimit-Remaining": "569",
+            "RateLimit-Reset": "60"
+        },
+        "body": {
+            "error": "validation_failed",
+            "message": "The name field is required.",
+            "errors": {
+                "name": [
+                    "The name field is required."
+                ],
+                "locale": [
+                    "The selected locale is invalid."
+                ]
+            }
+        }
+    }
+}

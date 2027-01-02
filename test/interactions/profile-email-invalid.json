@@ -1,0 +1,37 @@
+{
+    "id": "profile-email-invalid",
+    "description": "An address that is not one: 422 on email.",
+    "synthetic": false,
+    "request": {
+        "method": "POST",
+        "path": "/rest/me/email",
+        "query": {},
+        "headers": {
+            "Authorization": "Bearer oyo_exchange_a30",
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "email": "eve-at-example",
+            "current_password": "exchange-password-1"
+        }
+    },
+    "response": {
+        "status": 422,
+        "headers": {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store, private",
+            "RateLimit-Limit": "120",
+            "RateLimit-Remaining": "112",
+            "RateLimit-Reset": "60"
+        },
+        "body": {
+            "error": "validation_failed",
+            "message": "The email field must be a valid email address.",
+            "errors": {
+                "email": [
+                    "The email field must be a valid email address."
+                ]
+            }
+        }
+    }
+}

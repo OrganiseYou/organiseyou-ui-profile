@@ -1,0 +1,32 @@
+{
+    "id": "login-account-blocked",
+    "description": "A right password for an account that was blocked: 403 account_blocked, and whom to ask as data beside the sentence. Only a right password learns it.",
+    "synthetic": false,
+    "request": {
+        "method": "POST",
+        "path": "/auth/token",
+        "query": {},
+        "headers": {
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "identifier": "gina@example.test",
+            "password": "exchange-password-1"
+        }
+    },
+    "response": {
+        "status": 403,
+        "headers": {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store, private"
+        },
+        "body": {
+            "error": "account_blocked",
+            "message": "Your account is blocked. Contact OrganiseYou support at support@example.test.",
+            "contact": {
+                "kind": "organiseyou",
+                "email": "support@example.test"
+            }
+        }
+    }
+}

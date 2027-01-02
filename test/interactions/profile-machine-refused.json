@@ -1,0 +1,31 @@
+{
+    "id": "profile-machine-refused",
+    "description": "A credential of the organization (a key or a client-credentials token) has no person: 403 user_token_required, whatever it sends.",
+    "synthetic": false,
+    "request": {
+        "method": "POST",
+        "path": "/rest/me/password",
+        "query": {},
+        "headers": {
+            "Authorization": "Bearer oyo_exchange_a33",
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "current_password": "exchange-password-1",
+            "password": "exchange-newer-password-1"
+        }
+    },
+    "response": {
+        "status": 403,
+        "headers": {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store, private",
+            "RateLimit-Limit": "600",
+            "RateLimit-Remaining": "561",
+            "RateLimit-Reset": "60"
+        },
+        "body": {
+            "error": "user_token_required"
+        }
+    }
+}

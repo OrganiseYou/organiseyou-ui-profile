@@ -1,0 +1,69 @@
+{
+    "id": "me-email-pending",
+    "description": "The change that waits, as /rest/me shows it: the new address and when its link runs out.",
+    "synthetic": false,
+    "request": {
+        "method": "GET",
+        "path": "/rest/me",
+        "query": {},
+        "headers": {
+            "Authorization": "Bearer oyo_exchange_a30"
+        }
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-cache, private",
+            "RateLimit-Limit": "120",
+            "RateLimit-Remaining": "113",
+            "RateLimit-Reset": "60"
+        },
+        "body": {
+            "user": {
+                "id": "usr_3",
+                "email": "eve@example.test",
+                "name": "Eve Adams",
+                "locale": "nl",
+                "has_password": true,
+                "pending_email": {
+                    "email": "eve.new@example.test",
+                    "expires_at": "2026-01-01T11:00:00.000000Z"
+                }
+            },
+            "organization": {
+                "id": "00000000-0000-4000-8000-0000000000a0",
+                "slug": "acme",
+                "name": "Acme"
+            },
+            "roles": [
+                "app_user"
+            ],
+            "permissions": [],
+            "scopes": [
+                "rest:read",
+                "rest:write",
+                "graphql:read",
+                "graphql:write",
+                "odata:read",
+                "odata:write"
+            ],
+            "token": {
+                "expires_at": "2026-01-01T10:30:00.000000Z"
+            },
+            "workspaces": [],
+            "rights": {
+                "TODO": {
+                    "read": true,
+                    "add": true,
+                    "change": true,
+                    "delete": true
+                }
+            },
+            "may_hand_out": false,
+            "record_access": {
+                "TODO": null
+            }
+        }
+    }
+}

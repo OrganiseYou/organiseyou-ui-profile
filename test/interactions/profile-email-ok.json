@@ -1,0 +1,31 @@
+{
+    "id": "profile-email-ok",
+    "description": "A new address is asked for: 202, the same whether or not another account has it. The address changes only when the link mailed to it is opened.",
+    "synthetic": false,
+    "request": {
+        "method": "POST",
+        "path": "/rest/me/email",
+        "query": {},
+        "headers": {
+            "Authorization": "Bearer oyo_exchange_a30",
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "email": "eve.new@example.test",
+            "current_password": "exchange-password-1"
+        }
+    },
+    "response": {
+        "status": 202,
+        "headers": {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store, private",
+            "RateLimit-Limit": "600",
+            "RateLimit-Remaining": "566",
+            "RateLimit-Reset": "60"
+        },
+        "body": {
+            "status": "email_change_sent"
+        }
+    }
+}

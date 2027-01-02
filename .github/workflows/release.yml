@@ -1,0 +1,87 @@
+name: Release
+
+# Publishes the package to npm when a version tag (v0.1.0) is pushed. Nothing else starts it.
+#
+# No npm token is stored anywhere: npm trusts this workflow file in this repository (trusted publishing), and GitHub
+# proves which workflow is running. Because the repository and the package are public, npm also attaches a provenance
+# statement that links the published files to this run.
+#
+# The job runs in the environment "npm", which asks a person to approve before anything is published.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+# One release at a time; a release in progress is never cancelled.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      # Lets GitHub hand npm the proof of which workflow this is
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: 'https://registry.npmjs.org'
+          package-manager-cache: false
+
+      # Trusted publishing needs npm 11.5.1 or later
+      - name: Use a recent npm
+        run: npm install --global npm@^11.5.1 && npm --version
+
+      # The tag and package.json must name the same version, CHANGELOG.md must have its heading, and a published
+      # version can never be reused (scripts/check-release.mjs).
+      - name: Check the version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: node scripts/check-release.mjs "$TAG"
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run test:dist
+      - run: npm run example:build
+      - run: npm run size
+
+      - name: Pack and verify the npm package
+        id: package
+        run: |
+          package_dir="$(mktemp -d "$RUNNER_TEMP/npm-package.XXXXXX")"
+          filename="$(npm pack --pack-destination "$package_dir")"
+          tarball="$package_dir/$filename"
+          tar -xzf "$tarball" -C "$package_dir"
+          manifest="$package_dir/package/package.json"
+          test -f "$package_dir/package/dist/index.js"
+          test -f "$package_dir/package/dist/index.d.ts"
+          test -f "$package_dir/package/dist/hooks/index.js"
+          test -f "$package_dir/package/dist/hooks/index.d.ts"
+          test "$(node -p 'require(process.argv[1]).name' "$manifest")" = '@organiseyou/ui-profile'
+          # Nothing but the build and the text files is in the package
+          if tar -tzf "$tarball" | grep -E -v '^package/(dist/|README.md|CHANGELOG.md|LICENSE|package.json|$)'; then
+            echo "The package holds files that it should not." && exit 1
+          fi
+          echo "tarball=$tarball" >> "$GITHUB_OUTPUT"
+
+      # A version with a hyphen (0.1.0-next.0) is a pre-release: it goes to the `next` tag, so `npm install
+      # @organiseyou/ui-profile` keeps giving the last stable version
+      - name: Publish the verified package
+        env:
+          TARBALL: ${{ steps.package.outputs.tarball }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          if [[ "$TAG" == *-* ]]; then dist_tag=next; else dist_tag=latest; fi
+          npm publish "$TARBALL" --tag "$dist_tag" --loglevel=verbose
