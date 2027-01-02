@@ -1,0 +1,28 @@
+{
+    "id": "me-organization-blocked",
+    "description": "A call with a token that is still valid, of a blocked organization: the same 403 organization_blocked with whom to ask.",
+    "synthetic": false,
+    "request": {
+        "method": "GET",
+        "path": "/rest/me",
+        "query": {},
+        "headers": {
+            "Authorization": "Bearer oyo_exchange_a14"
+        }
+    },
+    "response": {
+        "status": 403,
+        "headers": {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-cache, private"
+        },
+        "body": {
+            "error": "organization_blocked",
+            "message": "This organisation is blocked. Contact OrganiseYou support at support@example.test.",
+            "contact": {
+                "kind": "organiseyou",
+                "email": "support@example.test"
+            }
+        }
+    }
+}

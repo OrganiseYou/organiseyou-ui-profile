@@ -1,0 +1,66 @@
+{
+    "id": "me-profile",
+    "description": "Who the token is, with what the profile screen needs: the language (null for an account that has none yet), whether the account has a password, and the address change that waits for its link (null here).",
+    "synthetic": false,
+    "request": {
+        "method": "GET",
+        "path": "/rest/me",
+        "query": {},
+        "headers": {
+            "Authorization": "Bearer oyo_exchange_a30"
+        }
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-cache, private",
+            "RateLimit-Limit": "600",
+            "RateLimit-Remaining": "571",
+            "RateLimit-Reset": "60"
+        },
+        "body": {
+            "user": {
+                "id": "usr_3",
+                "email": "eve@example.test",
+                "name": "Eve Example",
+                "locale": null,
+                "has_password": true,
+                "pending_email": null
+            },
+            "organization": {
+                "id": "00000000-0000-4000-8000-0000000000a0",
+                "slug": "acme",
+                "name": "Acme"
+            },
+            "roles": [
+                "app_user"
+            ],
+            "permissions": [],
+            "scopes": [
+                "rest:read",
+                "rest:write",
+                "graphql:read",
+                "graphql:write",
+                "odata:read",
+                "odata:write"
+            ],
+            "token": {
+                "expires_at": "2026-01-01T10:30:00.000000Z"
+            },
+            "workspaces": [],
+            "rights": {
+                "TODO": {
+                    "read": true,
+                    "add": true,
+                    "change": true,
+                    "delete": true
+                }
+            },
+            "may_hand_out": false,
+            "record_access": {
+                "TODO": null
+            }
+        }
+    }
+}

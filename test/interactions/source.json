@@ -1,0 +1,26 @@
+{
+  "set": 11,
+  "source": "OrganiseYou/organiseyou-sdk-typescript conformance/ at 9f12bea (SDK 1.4.3), set 11",
+  "files": {
+    "login-account-blocked.json": "1469fc27acf571b35ac1e08540e4dcb8e125c7c1d4b39cb3710bba51fd1eb9ba",
+    "login-ok.json": "bd95cd989b2d3327d71f9d4bdff15e3edc4fecef3df70551a1e7a69ee8a4de63",
+    "me-email-pending.json": "df5cc9e2f7883d439382ff9f8546534a16e97a3114805945ea325bc4e0905534",
+    "me-organization-blocked.json": "ae9bd48aa1ecf3e46f666caf6d5406f4990532c5a361c31ae89057c77e46668a",
+    "me-profile.json": "445dd27d793aef47d1035dd807b12badbf639f30e6b360d06b2f0ee3e952009f",
+    "me-rate-limited.json": "fab1a0e206953e78038775cab391480106fce455cbae5cfbd177b16515ab2a86",
+    "me-session-ended.json": "3cd1226be235fffe180576a52a49cd662711c98146815233e32211cc866308a7",
+    "options-ok.json": "96e28f409b3e882173a748c27c49509b2f9bad4f1d68216084ed8678fecf0c6b",
+    "profile-email-cancel-ok.json": "1643a40ceb1105a8b187f2974264d25dd8cf11c6ac014e52ffa5bfab8b95a0b2",
+    "profile-email-invalid.json": "58988d3ea6200eaa8cb8bf32dee8dc84c2cb2539cc594bcceee9522c90ab872e",
+    "profile-email-ok.json": "ba9f1876ce0354adea0c42b86b8d740e4697b0dad04a96f84e5444f475b5dd31",
+    "profile-machine-refused.json": "904c2b116c6e117cc1337894aa7353e95fc3b86925242dcf7eabcb282cba08a0",
+    "profile-no-password.json": "d876c5372d5d5d159e198acba90dfdd83a5d266c795f3ab7fc70130cd68d28c3",
+    "profile-password-ok.json": "a16ad6ec4087bc29a6f206704b17344e7b6abda8a0fd2c7edca9d1ee6b123331",
+    "profile-password-wrong.json": "4c1a1d9d481e813d1ffb0851d952a72d3508eba9043943b9ae8060673510978f",
+    "profile-update-invalid.json": "ed5ae9ade2870a41c1e23737c07c99143f179657d1d931cb5092d1906c609b6b",
+    "profile-update-ok.json": "f837b5f9197bd6672c012cd06099916044ed55ca24f12147d0089f114a9a1271",
+    "proxy-502-html.json": "9c6518ccbc0aa5a1039e2cbf5c2d060082b8458f8119316a6c63bb751870e404",
+    "refresh-session-ended.json": "3614cb73eb925e15805b4dde868f395fafa09b54657855c8fcdd6dedf8f98210",
+    "revoke-ok.json": "2013e3c556230fa281f4b6efd57a33ec7f16ab7d3b6f0c053a9afc4b3ba4a83a"
+  }
+}

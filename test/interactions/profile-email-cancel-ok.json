@@ -1,0 +1,26 @@
+{
+    "id": "profile-email-cancel-ok",
+    "description": "The change that waits is cancelled: 200, also when none waits.",
+    "synthetic": false,
+    "request": {
+        "method": "DELETE",
+        "path": "/rest/me/email",
+        "query": {},
+        "headers": {
+            "Authorization": "Bearer oyo_exchange_a30"
+        }
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store, private",
+            "RateLimit-Limit": "120",
+            "RateLimit-Remaining": "111",
+            "RateLimit-Reset": "60"
+        },
+        "body": {
+            "status": "email_change_cancelled"
+        }
+    }
+}

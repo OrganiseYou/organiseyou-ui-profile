@@ -1,0 +1,36 @@
+{
+    "id": "profile-update-ok",
+    "description": "PATCH /rest/me: the name and the language are saved, and the answer is the user as it is now.",
+    "synthetic": false,
+    "request": {
+        "method": "PATCH",
+        "path": "/rest/me",
+        "query": {},
+        "headers": {
+            "Authorization": "Bearer oyo_exchange_a30",
+            "Content-Type": "application/json"
+        },
+        "body": {
+            "name": "Eve Adams",
+            "locale": "nl"
+        }
+    },
+    "response": {
+        "status": 200,
+        "headers": {
+            "Content-Type": "application/json",
+            "Cache-Control": "no-store, private",
+            "RateLimit-Limit": "600",
+            "RateLimit-Remaining": "570",
+            "RateLimit-Reset": "60"
+        },
+        "body": {
+            "user": {
+                "id": "usr_3",
+                "name": "Eve Adams",
+                "email": "eve@example.test",
+                "locale": "nl"
+            }
+        }
+    }
+}

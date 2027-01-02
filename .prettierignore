@@ -1,0 +1,10 @@
+dist
+coverage
+node_modules
+package-lock.json
+example/dist
+example/dist-size
+.size
+test-results
+playwright-report
+test/interactions
